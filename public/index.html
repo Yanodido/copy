@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Copy — the AI copywriting studio</title>
+    <meta
+      name="description"
+      content="Turn a one-line brief into on-brand ads, emails, product copy, and more."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wordmark">Copy<span class="dot">.</span></div>
+      <div class="status" id="status" hidden></div>
+    </header>
+
+    <main class="layout">
+      <section class="panel brief">
+        <h1>Write copy that converts.</h1>
+        <p class="lede">
+          Pick what you need, give it one line of context, and get ready-to-ship variations in
+          seconds.
+        </p>
+
+        <form id="brief-form">
+          <label class="field">
+            <span>What are you writing?</span>
+            <div class="types" id="types" role="radiogroup" aria-label="Copy type"></div>
+          </label>
+
+          <label class="field">
+            <span>Product or subject <em>required</em></span>
+            <textarea
+              id="subject"
+              name="subject"
+              rows="2"
+              placeholder="e.g. A reusable coffee cup that keeps drinks hot for 6 hours"
+              required
+            ></textarea>
+          </label>
+
+          <label class="field">
+            <span>Target audience</span>
+            <input
+              id="audience"
+              name="audience"
+              type="text"
+              placeholder="e.g. busy commuters who care about sustainability"
+            />
+          </label>
+
+          <label class="field">
+            <span>Key points to include</span>
+            <textarea
+              id="keyPoints"
+              name="keyPoints"
+              rows="2"
+              placeholder="e.g. dishwasher safe; ships free; 30-day returns"
+            ></textarea>
+          </label>
+
+          <div class="row">
+            <label class="field">
+              <span>Tone</span>
+              <select id="tone" name="tone"></select>
+            </label>
+            <label class="field narrow">
+              <span>Variations</span>
+              <select id="count" name="count"></select>
+            </label>
+          </div>
+
+          <button type="submit" id="generate" class="generate">Generate copy</button>
+        </form>
+      </section>
+
+      <section class="panel results" aria-live="polite">
+        <div id="placeholder" class="placeholder">
+          <div class="placeholder-mark">✦</div>
+          <p>Your variations will appear here.</p>
+        </div>
+        <div id="results" class="results-list" hidden></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Built with the Claude API. <a href="https://console.anthropic.com/">Get an API key</a> to run
+      it yourself.
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
